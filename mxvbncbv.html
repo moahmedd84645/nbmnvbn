@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصور الرقمية - عالم بكسل</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* تعيين خط Inter افتراضياً ليتناسق مع تصميم Tailwind */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f7f9fb; /* خلفية فاتحة وناعمة */
+        }
+        .card {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .format-button {
+            transition: all 0.3s;
+        }
+        .format-button.active {
+            background-color: #3b82f6; /* أزرق داكن عند التفعيل */
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl p-6 md:p-10 card">
+
+        <!-- العنوان الرئيسي -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">عالم الصور الرقمية</h1>
+            <p class="text-xl text-blue-600 font-medium">رحلة في عالم البكسلات والألوان</p>
+            <div class="h-1 w-20 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        </header>
+
+        <!-- مقدمة عن الصور الرقمية -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 border-r-4 border-blue-500 pr-3">ما هي الصورة الرقمية؟</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                الصورة الرقمية هي تمثيل لمرئي ثنائي الأبعاد، يتم تخزينه كبيانات رقمية. تتكون الصورة من مجموعة من النقاط الملونة الصغيرة جداً تسمى **البكسلات (Pixels)**، حيث يحمل كل بكسل قيمة لونية وموقعاً محدداً. كلما زاد عدد البكسلات (دقة الصورة)، زادت تفاصيل ووضوح الصورة.
+            </p>
+            <p class="text-lg text-gray-700 leading-relaxed mt-4 p-3 bg-blue-50 rounded-lg border-r-4 border-blue-400">
+                يتم التقاط أو إنشاء الصور الرقمية إما باستخدام أجهزة مثل الكاميرات الرقمية والماسحات الضوئية، أو باستخدام برامج تصميم جرافيكي.
+            </p>
+        </section>
+
+        <!-- الأقسام الرئيسية لصيغ الصور -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-r-4 border-blue-500 pr-3">صيغ الصور الشائعة</h2>
+            <p class="text-xl text-gray-600 mb-6">اضغط على أي زر لمعرفة المزيد عن صيغة الصورة:</p>
+
+            <div id="format-buttons" class="flex flex-wrap gap-4 justify-center mb-8">
+                <button data-format="jpeg" class="format-button bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-full hover:bg-blue-500 hover:text-white">JPEG / JPG</button>
+                <button data-format="png" class="format-button bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-full hover:bg-blue-500 hover:text-white">PNG</button>
+                <button data-format="gif" class="format-button bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-full hover:bg-blue-500 hover:text-white">GIF</button>
+                <button data-format="svg" class="format-button bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-full hover:bg-blue-500 hover:text-white">SVG</button>
+            </div>
+
+            <!-- منطقة عرض تفاصيل الصيغة -->
+            <div id="format-details" class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-6 min-h-[150px] flex items-center justify-center text-center">
+                <p class="text-xl text-indigo-700 font-medium" id="initial-message">اختر صيغة صورة من الأزرار أعلاه لعرض التفاصيل...</p>
+                <div id="details-content" class="hidden text-right">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-2" id="detail-title"></h3>
+                    <p class="text-lg text-indigo-700" id="detail-description"></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="text-center mt-12 text-gray-500 text-sm">
+        <p>&copy; 2024 موقع الصور الرقمية. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- JavaScript للتفاعل -->
+    <script>
+        const formatData = {
+            jpeg: {
+                title: "JPEG / JPG (Joint Photographic Experts Group)",
+                description: "صيغة مثالية للصور الفوتوغرافية المعقدة. تستخدم ضغطاً مع فقدان (Lossy Compression)، مما يعني تقليل حجم الملف مع التضحية ببعض جودة الصورة، لكنها غير مناسبة للرسوم البيانية أو النصوص."
+            },
+            png: {
+                title: "PNG (Portable Network Graphics)",
+                description: "صيغة تستخدم ضغطاً بدون فقدان (Lossless Compression)، مما يحافظ على جودة الصورة الأصلية. تدعم خلفيات شفافة (Transparency)، وهي ممتازة لرسومات الويب والشعارات التي تتطلب دقة عالية."
+            },
+            gif: {
+                title: "GIF (Graphics Interchange Format)",
+                description: "صيغة محدودة بـ 256 لوناً، وتستخدم ضغطاً بدون فقدان. تُشتهر بدعمها للرسوم المتحركة القصيرة والحلقية (Animated GIFs)، وهي مثالية للأيقونات والرسومات البسيطة المتحركة."
+            },
+            svg: {
+                title: "SVG (Scalable Vector Graphics)",
+                description: "صيغة صور تعتمد على المتجهات (Vectors) بدلاً من البكسلات. تُوصف بالرياضيات، لذا يمكن تكبيرها وتصغيرها إلى أي حجم دون فقدان الجودة، وهي مثالية للشعارات والأيقونات والرسوم البيانية في الويب."
+            }
+        };
+
+        const buttonsContainer = document.getElementById('format-buttons');
+        const initialMessage = document.getElementById('initial-message');
+        const detailsContent = document.getElementById('details-content');
+        const detailTitle = document.getElementById('detail-title');
+        const detailDescription = document.getElementById('detail-description');
+
+        /**
+         * دالة لعرض تفاصيل صيغة معينة
+         * @param {string} formatKey - مفتاح الصيغة (مثل 'jpeg')
+         */
+        function displayFormatDetails(formatKey) {
+            const data = formatData[formatKey];
+
+            // تحديث محتوى التفاصيل
+            detailTitle.textContent = data.title;
+            detailDescription.textContent = data.description;
+
+            // إخفاء الرسالة الأولية وإظهار المحتوى التفصيلي
+            initialMessage.classList.add('hidden');
+            detailsContent.classList.remove('hidden');
+
+            // إزالة حالة التفعيل من جميع الأزرار وإضافة حالة التفعيل للزر الحالي
+            document.querySelectorAll('.format-button').forEach(btn => {
+                btn.classList.remove('active', 'bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-800');
+            });
+
+            // إضافة حالة التفعيل للزر المضغوط
+            document.querySelector(`[data-format="${formatKey}"]`).classList.add('active', 'bg-blue-500', 'text-white');
+            document.querySelector(`[data-format="${formatKey}"]`).classList.remove('bg-gray-200', 'text-gray-800');
+        }
+
+        // إضافة مستمعي الأحداث لجميع الأزرار
+        buttonsContainer.addEventListener('click', (event) => {
+            if (event.target.tagName === 'BUTTON' && event.target.dataset.format) {
+                const format = event.target.dataset.format;
+                displayFormatDetails(format);
+            }
+        });
+
+        // تشغيل وظيفة عرض التفاصيل افتراضياً لأول صيغة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+             displayFormatDetails('jpeg');
+        });
+    </script>
+</body>
+</html>
